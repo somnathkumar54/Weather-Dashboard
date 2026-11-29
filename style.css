@@ -1,0 +1,91 @@
+*{
+    box-sizing:border-box;
+    padding:0;
+    margin:0;
+}
+
+body{
+    background-color: #ade8f4;
+}
+
+.header-title{
+    padding-top:10vh;
+    text-align:center;
+    font-size:3.5rem;
+    font-family: "Great Vibes", cursive;
+    font-weight: 600;
+    font-style: normal;
+}
+
+.search-container{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    height:100px;
+    width:100%;
+    gap:20px;
+    
+}
+
+.location-input{
+    background-color:#e7f6fa;
+    padding-left:10px;
+    padding-right:10px;
+    outline:none;
+    border:none;
+    box-shadow: 0px 4px 10px rgba(72, 202, 228, 0.9);
+}
+
+.search-container input{
+    border-radius:25px;
+    width:500px;
+    height:30px;
+    margin:10px;
+}
+
+.search-container button{
+    border-radius:25px;
+    width:70px;
+    height:34px;
+    background-color:#e7f6fa;
+    border:none;
+    outline:none;
+    font-weight:700;
+    box-shadow: 0px 4px 10px rgba(72, 202, 228, 0.9);
+}
+
+
+.weather-view{
+    display:flex;
+    flex-direction:row;
+    justify-content:center;
+    gap:50px;
+}
+
+.weather-info{
+    border-radius:25px;
+    margin-top:10vh;
+    height:300px;
+    width:500px;
+    
+    text-align:center;
+    font-size:2rem;
+    padding-top:100px;
+}
+
+.additional-details{
+    
+    white-space: pre-line;
+    border-radius:25px;
+    margin-top:10vh;
+    height:300px;
+    width:500px;
+    
+    text-align:center;
+    font-size:2rem;
+    padding-top:100px;
+}
+
+.prop{
+    padding:30px;
+}
