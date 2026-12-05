@@ -7,30 +7,40 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Outfit:wght@100..900&family=Playpen+Sans:wght@100..800&family=Young+Serif&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <main>
         <section class="weather-container">
-
-            <header>
-                <h1 class = "header-title">Weather Dashboard</h1>
-            </header>
-
             <div class="search-container">
+                <div class = "child">
+                <h1 class = "header-title">Weather Dashboard</h1>
+                <img src = "images/icon.png" alt = "A sun behind the cloud icon." class = "image1">
+                </div>
+                <div class = "searching-area">
                 <input type="text" placeholder="Enter city name" class = "location-input">
                 <button class = "search-button">Search</button>
+                </div>
             </div>
 
-            <div class = weather-view>
+            <div class = "weather-view">
                 <div class="weather-info"></div>
+                
+                <div>
                 <div class = "additional-details"></div>
+                <div class = "weather-graph">
+                    <canvas id="weatherChart"></canvas>
+                </div>
+                </div>
+            
             </div>
 
         </section>
     </main>
 
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="script.js"></script>
+
 </body>
 </html>
