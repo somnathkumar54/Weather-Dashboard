@@ -1,6 +1,7 @@
+
 # Weather Dashboard
 
-A simple weather dashboard with real-time weather updates, city search, location detection, and hourly temperature charts.
+A responsive weather dashboard featuring current weather updates, city search, automatic location detection, and hourly temperature charts.
 
 ### Built With
 - HTML
@@ -14,7 +15,16 @@ A simple weather dashboard with real-time weather updates, city search, location
 - Automatic location detection
 - Search weather by city
 - Hourly temperature graph
+- Responsive design for different screen sizes
 
-### Future updates
-- Adding responsiveness.
-- Adding other details.
+### Future Updates
+- Celsius-to-Fahrenheit conversion
+- Additional weather details
+
+### Live Demo
+
+https://somnathkumar54.github.io/Weather-Dashboard/
+
+Feedback and suggestions are welcome!
+
+### Thank You!
