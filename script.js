@@ -1,7 +1,7 @@
 const locationContent = document.querySelector(".location-input");
 const btn = document.querySelector(".search-button");
 
-
+//Temperature detail
 const scrnI = document.querySelector(".weather-heading");
 const time = document.querySelector(".time");
 const scrnII = document.querySelector(".city-name ");
@@ -9,14 +9,18 @@ const stateAndCountry = document.querySelector(".state-country");
 const scrnIII = document.querySelector(".temperature");
 const icon = document.querySelector(".icon");
 
+
+//Temperature graph
 const weatherGraph = document.getElementById("weatherChart");
 const ctx = weatherGraph.getContext("2d");
 
+
+//Heading
 const textVal = document.querySelector(".text");
 const quote = document.querySelector(".text2");
 let weatherChartInstance;
 
-//container heading tag
+//Temperature highlights
 const glance = document.querySelector(".glance-tag");
 const highlight = document.querySelector(".highlight-tag");
 

@@ -1,30 +1,38 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#092b49">
-    <title>Weatherly — Weather Dashboard</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="theme-color" content="#092b49">
+        <title>Weatherly — Weather Dashboard</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-    <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="style.css">
     </head>
     <body>
         <section class = "navbar">
             <header>
                 <div class="nav-container">
                     <h1 class = "header-title">Weatherly</h1>
+
                     <div class = "searching-area">
-                    <input type="text" placeholder="Enter city name" class = "location-input">
-                    <button class = "search-button"><i class="fa-solid fa-arrow-right"></i></button>
+
+                    <input type="text" placeholder="Enter city name" class = "location-input" aria-label="Enter city name">
+
+                    <button type="button" class = "search-button" aria-label="Search city"><i class="fa-solid fa-arrow-right"></i></button>
+
                     </div>
-                    <div class = "temp-unit"><button class = "toggle-unit" pointer="arrow">°C <span>/ °F</span></button></div>
+
+                    <div class = "temp-unit">
+                        <button type="button" class = "toggle-unit" aria-label="Toggle temperature unit">°C <span>/ °F</span></button>
+                    </div>
+
                 </div>
             </header>
         </section>
@@ -36,56 +44,76 @@
                     <h2 class="text2 txt-style2"></h2>
                     <p class = "text3 txt-style"></p>
                 </div>
+
                 <div class = "weather-view">
+
                     <div class="weather-info">
-                        <p class="weather-heading"></p><span class ="time"></span>
-                        <h3 class="city-name"></h3>
-                        <p class="state-country"></p>
-                        <h1 class="temperature-value">
-                            <span class="temperature"></span><span class="celsius">°C</span><span class="icon"></span>
-                        </h1>
+                        <p class="weather-heading customize"></p>
+                        <span class ="time"></span>
+                        <h3 class="city-name customize"></h3>
+                        <p class="state-country customize"></p>
+                        <p class="temperature-value">
+                            <span class="temperature customize"></span><span class="celsius">°C</span><span class="icon"></span>
+                        </p>
                         <h3 class="weather-condn"></h3>
                     </div>
+
                     <div class = "weather-highlight">
                         <p class = "glance-tag"></p>
                         <h3 class="highlight-tag"></h3>
 
                         <div class = "additional-details">
-                            <div class="style-prop">
+
+                            <div class="style-prop ">
                                 <p class = "apparent-label d-style"></p>
                                 <h2 class="apparent-value d-style2"></h2>
                                 <p class = "apparent-description d-style"></p>
                             </div>
+                            
                             <div class="style-prop">
                                 <p class = "humidity-label d-style"></p>
                                 <h2 class="humidity-value d-style2"></h2>
                                 <p class = "humidity-description d-style"></p>
                             </div>
+
                             <div class="style-prop">
                                 <p class = "wind-label d-style"></p>
                                 <h2 class="wind-value d-style2"></h2>
                                 <p class = "wind-description d-style"></p>
                             </div>
+
                             <div class="style-prop">
                                 <p class = "cloud-label d-style"></p>
                                 <h2 class="cloud-value d-style2"></h2>
                                 <p class = "cloud-description d-style"></p>
                             </div>
+
                         </div>
+
                     </div>
+
                 </div>
+
                 <div class = "graph-view">
+
                     <div class = "weather-graph">
                         <canvas id="weatherChart"></canvas> <!--This is where the chart js draws the chart.-->
                     </div>
+
                 </div>
-                
 
             </section>
+
         </main>
 
         <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
         <script src="script.js"></script>
+
+        <footer class="site-footer">
+            <p>Weatherly - Weather Dashboard</p>
+            <p>Designed & Developed by Somnath Kumar</p>
+            <p class="copyright">© 2026 Somnath Kumar. All rights reserved.</p>
+        </footer>
 
     </body>
 </html>
