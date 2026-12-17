@@ -1,56 +1,72 @@
 const locationContent = document.querySelector(".location-input");
 const btn = document.querySelector(".search-button");
-const scrn1 = document.querySelector(".weather-info");
-const scrn2 = document.querySelector(".additional-details");
+
+
+const scrnI = document.querySelector(".weather-heading");
+const time = document.querySelector(".time");
+const scrnII = document.querySelector(".city-name ");
+const stateAndCountry = document.querySelector(".state-country");
+const scrnIII = document.querySelector(".temperature");
+const icon = document.querySelector(".icon");
+
 const weatherGraph = document.getElementById("weatherChart");
 const ctx = weatherGraph.getContext("2d");
+
+const textVal = document.querySelector(".text");
+const quote = document.querySelector(".text2");
 let weatherChartInstance;
+
+//container heading tag
+const glance = document.querySelector(".glance-tag");
+const highlight = document.querySelector(".highlight-tag");
+
+
+// Apparent temperature
+const apparentLabel = document.querySelector(".apparent-label");
+const apparentValue = document.querySelector(".apparent-value");
+const apparentDescription = document.querySelector(".apparent-description");
+
+// Humidity
+const humidityLabel = document.querySelector(".humidity-label");
+const humidityValue = document.querySelector(".humidity-value");
+const humidityDescription = document.querySelector(".humidity-description");
+
+// Wind
+const windLabel = document.querySelector(".wind-label");
+const windValue = document.querySelector(".wind-value");
+const windDescription = document.querySelector(".wind-description");
+
+// Cloud cover
+const cloudLabel = document.querySelector(".cloud-label");
+const cloudValue = document.querySelector(".cloud-value");
+const cloudDescription = document.querySelector(".cloud-description");
 
 //actions to happen after loading finishes!
 
 window.onload = async() => {
     let IPResult = await getIP();
-    let IPLat = IPResult.latitude;
-    let IPLong = IPResult.longitude;
-    const wResult = await getWeather(IPLat, IPLong);
 
-    if (wResult) {
-        updateWeatherChart(wResult);
+    if(!IPResult) return;
 
-        const weatherResult = wResult.current.temperature_2m;
-        const humidityResult = wResult.current.relative_humidity_2m;
-        const windSpeedResult = wResult.current.wind_speed_10m;
+    const wResult = await getWeather(IPResult.latitude, IPResult.longitude); 
 
-        scrn1.textContent = `\n\nCurrently\n\n ${weatherResult} °C \n\nin ${IPResult.city}.`;
-        scrn2.textContent = `Humidity: ${humidityResult}% \t\t\t\tWind Speed: ${windSpeedResult} km/h.`;
-        scrn1.prepend(weatherIcon(wResult.current.weather_code));
+    if(wResult){
+        const coordinates = {
+            cityName: IPResult.city,
+            state: IPResult.region,
+            country: IPResult.country_name
+        };
+
+        displayWeather(wResult, coordinates);
     }
 }
 
 // Event listener for actions to occur after pressing search!
 
 btn.addEventListener("click", async (event) => {
-    let city = locationDetails(locationContent.value);
 
-    if (city) {
-        const coordinates = await getCoord(city);
+    getWeatherResult()
 
-        if (coordinates) {
-            const result = await getWeather(coordinates.lat, coordinates.long);
-            
-
-            if (result) {
-                updateWeatherChart(result);
-                let resultValue = result.current.temperature_2m;
-                let humidityValue = result.current.relative_humidity_2m;
-                let windSpeed = result.current.wind_speed_10m;
-                
-                scrn1.textContent = `\n\nCurrently\n\n ${resultValue} °C \n\nin ${locationContent.value}.`;
-                scrn2.textContent = `Humidity: ${humidityValue}% \t\t\t\tWind Speed: ${windSpeed} km/h.`
-                scrn1.prepend(weatherIcon(result.current.weather_code));
-            }
-        }
-    }
 });
 
 //function to check empty spaces and trim unwanted spaces!
@@ -81,8 +97,11 @@ async function getCoord(city){
         }
         let lat = data.results[0].latitude;
         let long = data.results[0].longitude;
-        console.log(lat,long);
-        return{lat,long};
+        let state = data.results[0].admin1;
+        let country = data.results[0].country;
+        let cityName = data.results[0].name;
+        console.log(data);
+        return{lat,long,state,country,cityName};
     }
 
     catch(error){
@@ -95,7 +114,7 @@ async function getCoord(city){
 
 async function getWeather(data1,data2){
     try{
-        const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${data1}&longitude=${data2}&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,weather_code&hourly=temperature_2m&timezone=auto`);
+        const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${data1}&longitude=${data2}&current=temperature_2m,relative_humidity_2m,apparent_temperature,cloud_cover,is_day,wind_speed_10m,weather_code&hourly=temperature_2m&timezone=auto`);
         if(!response.ok){
             throw new Error("Something went wrong!");
         }
@@ -130,39 +149,96 @@ async function getIP(){
 
 //function to show the icons based on the weather type using weather code!
 
-function weatherIcon(num) {
-    
-    const icon = document.createElement("i");
+function weatherIcon(num, isDay) {
 
-    if (num === 0) {
-        icon.className = "weather-icon fa-regular fa-sun";
-        icon.style.color = "#003e5c";
+    const icon = document.createElement("i");
+    
+    if (num === 0 && isDay === 1) {
+        icon.className = "fa-solid fa-sun";
     }
-    else if (num >= 1 && num <= 3) {
-        icon.className = "weather-icon fa-solid fa-cloud-sun";
-        icon.style.color = "#003e5c";
+
+    else if (num === 0 && isDay === 0) {
+        icon.className = "fa-solid fa-moon";
     }
+
+    else if (num >= 1 && num <= 3 && isDay === 1) {
+        icon.className= "fa-solid fa-cloud-sun";
+        
+    }
+
+    else if (num >= 1 && num <= 3 && isDay === 0) {
+        icon.className= "fa-solid fa-cloud-moon";
+        
+    }
+
     else if (num === 45 || num === 48) {
-        icon.className = "weather-icon fa-solid fa-smog";
-        icon.style.color = "#003e5c";
+        icon.className= "fa-solid fa-smog";
+        
     }
     else if (num >= 51 && num <= 67) {
-        icon.className = "weather-icon fa-solid fa-cloud-rain";
-        icon.style.color = "#003e5c";
+        icon.className= "fa-solid fa-cloud-rain";
+        
     }
     else if ((num >= 71 && num <= 77) || num === 85 || num === 86) {
-        icon.className = "weather-icon fa-solid fa-snowflake";
-        icon.style.color = "#003e5c";
+        icon.className= "fa-solid fa-snowflake";
+        
     }
     else if (num >= 80 && num <= 82) {
-        icon.className = "weather-icon fa-solid fa-cloud-showers-heavy";
-        icon.style.color = "#003e5c";
+       icon.className= "fa-solid fa-cloud-showers-heavy";
+        
     }
     else if (num >= 95 && num <= 99) {
-        icon.className = "weather-icon fa-solid fa-cloud-bolt";
-        icon.style.color = "#003e5c";
+        icon.className=  "fa-solid fa-cloud-bolt";
+        
     }
+
+    else {
+    icon.className = "fa-solid fa-cloud";
+    }
+
     return icon;
+}
+
+//function that checks the day's weather  condn and quotes it.
+
+function weatherQuote(num) {
+
+    if (num === 0) {
+        return "Clear skies. Enjoy the peaceful weather!";
+    }
+    else if (num === 1) {
+        return "Mostly clear conditions. A pleasant atmosphere!";
+    }
+    else if (num === 2) {
+        return "A mix of clouds and clear skies.";
+    }
+    else if (num === 3) {
+        return "Overcast skies. A cloudy atmosphere today.";
+    }
+    else if (num === 45 || num === 48) {
+        return "Foggy conditions. Visibility may be reduced.";
+    }
+    else if (num >= 51 && num <= 57) {
+        return "Drizzly weather. You might need an umbrella.";
+    }
+    else if (num >= 61 && num <= 67) {
+        return "Rainy conditions. Stay prepared!";
+    }
+    else if (num >= 71 && num <= 77) {
+        return "Snowfall expected. Stay warm!";
+    }
+    else if (num >= 80 && num <= 82) {
+        return "Rain showers. Keep an umbrella handy.";
+    }
+    else if (num === 85 || num === 86) {
+        return "Snow showers. Bundle up!";
+    }
+    else if (num >= 95 && num <= 99) {
+        return "Thunderstorm conditions. Stay indoors if possible.";
+    }
+    else {
+        return "Weather information unavailable.";
+    }
 }
 
 //function responsible for showing hourly temp graph for the day!
@@ -192,12 +268,109 @@ function updateWeatherChart(result){
             labels: labels,
             datasets: [{
                 label: "Temperature (°C)",
-                data: filteredTemperature
+                data: filteredTemperature,
+                backgroundColor: "rgba(0, 191, 255, 0.2)",
+                borderColor: "deepskyblue",
+                fill:true
             }]
         },
         options: {
             responsive: true,
-            maintainAspectRatio: false
+            maintainAspectRatio: false,
+            scales: {
+            x: {
+                ticks: {
+                    color: "white"
+                }
+            },
+            y: {
+                ticks: {
+                    color: "white"
+                }
+            }
+        },
+        plugins: {
+            legend: {
+                labels: {
+                    color: "white"
+                }
+            }
         }
-    });
+    }
+});
+}
+
+//function responsible for storing the data.
+
+async function getWeatherResult(){
+    const city = locationDetails(locationContent.value);
+    if(city){
+        const coordinates = await getCoord(city);
+        
+        if(coordinates){
+           const result = await getWeather(coordinates.lat, coordinates.long);
+
+
+            if(result){
+                displayWeather(result, coordinates)
+            }
+        }
+    }
+}
+
+
+//function responsible for visual display.
+
+function displayWeather(result, coordinates) {
+    updateWeatherChart(result);
+    
+
+    const resultValue = result.current.temperature_2m;
+    const humidityData = result.current.relative_humidity_2m;
+    const windSpeed = result.current.wind_speed_10m;
+    const apparentTemp = result.current.apparent_temperature;
+    const timeValue = result.current.time.slice(11,16);
+    const [hours, minutes] = timeValue.split(":").map(Number);
+
+    textVal.textContent = "WEATHER DASHBOARD";
+    quote.textContent = weatherQuote(result.current.weather_code);
+    
+    if (hours>=12){
+        time.textContent = `${timeValue} PM`;
+        console.log (timeValue);
+    }
+    else{
+        time.textContent = `${timeValue} AM`;
+        console.log(typeof timeValue);
+    }
+    
+    scrnIII.textContent = resultValue;
+    scrnII.textContent = coordinates.cityName;
+    stateAndCountry.textContent = `${coordinates.state}, ${coordinates.country}`;
+    scrnI.textContent = "WEATHER OVERVIEW";
+    icon.replaceChildren(
+    weatherIcon(result.current.weather_code,result.current.is_day)
+    );
+    
+
+    glance.textContent = "At a glance";
+    highlight.textContent = "Today's Highlights";
+
+    apparentLabel.textContent = "Feels Like";
+    apparentValue.textContent = `${apparentTemp}°C`;
+    apparentDescription.textContent = "Apparent Temperature"
+
+    humidityLabel.textContent = "Humidity";
+    humidityValue.textContent = `${humidityData}%`;
+    humidityDescription.textContent = "Relative Humidity";
+
+    windLabel.textContent = "Wind Speed";
+    windValue.textContent = `${windSpeed} km/h`;
+    windDescription.textContent = "Kilometres per hour"
+
+    cloudLabel.textContent = "Cloud Cover";
+    cloudValue.textContent = `${result.current.cloud_cover}%`;
+    cloudDescription.textContent = "Sky Coverage"
+
+
 }
