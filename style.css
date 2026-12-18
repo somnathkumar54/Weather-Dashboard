@@ -1,16 +1,17 @@
+:root {
+    color-scheme: light;
 
-:root{
-    color-scheme:dark;
-    --navy: #071d34;
-    --navy-2: #0b3152;
-    --blue: #8bdcff;
-    --cyan: #b9edff;
-    --text: #f4fbff;
-    --muted: #a9c5d8;
-    --glass: rgba(13, 48, 76, .62);
-    --glass-light: rgba(255, 255, 255, .075);
-    --border: rgba(191, 231, 250, .15);
-    --shadow: 0 24px 70px rgba(0, 12, 28, .25);
+    --navy: #EAF4F1;
+    --navy-2: #DCE9E8;
+    --blue: #385B70;
+    --cyan: #7899A5;
+    --text: #172D3A;
+    --muted: #405E70;
+
+    --glass: rgba(255, 255, 255, 0.55);
+    --glass-light: rgba(255, 255, 255, 0.38);
+    --border: rgba(56, 91, 112, 0.18);
+    --shadow: 0 24px 70px rgba(30, 55, 70, 0.12);
 }
 
 *{
@@ -24,8 +25,10 @@ body {
     color: var(--text);
     font-family: "Outfit", "DM Sans", sans-serif;
 
-    background:
-        linear-gradient(90deg, #06182d 0%, #0a2c49 52%, #102f4b 100%);
+background:
+    radial-gradient(circle at top left, #7fa0ab 0%, transparent 60%),
+    radial-gradient(circle at bottom right, #7fa0ab 0%, transparent 60%),
+    #E9F5F1;
 }
 
 .head-text{
@@ -95,6 +98,11 @@ body {
     height:40px;
     border:1px solid var(--border);
     outline:none;
+    accent-color:var(--text);
+}
+
+.toggle-unit{
+    color:white;
 }
 
 .temp-unit button{
@@ -143,7 +151,7 @@ body {
     font-size:1rem;
     padding-left:40px;
     padding-top:20px;
-    color:var(--cyan);
+    color:var(--muted);
 }
 
 .time{
@@ -156,7 +164,7 @@ body {
 .state-country{
     font-size:1rem;
     padding-left:40px;
-    color:var(--cyan);
+    color:var(--muted);
 }
 
 .city-name{
@@ -212,7 +220,7 @@ body {
     background:var(--glass-light);
     border-radius:25px;
     text-align:center;
-    margin:10px 15px 18px 15px;
+    margin:0px 15px 18px 15px;
 }
 
 .graph-view{
@@ -237,7 +245,7 @@ body {
 .d-style{
     text-align:start;
     padding-left:20px;
-    color:var(--cyan);
+    color:var(--muted);
     font-size:1rem;
 }
 
@@ -261,8 +269,8 @@ body {
     font-weight:400;
     padding-left:30px;
     padding-top:10px;
+    padding-bottom:10px;
 }
-
 
 .site-footer {
     width: 100%;

@@ -273,8 +273,8 @@ function updateWeatherChart(result){
             datasets: [{
                 label: "Temperature (°C)",
                 data: filteredTemperature,
-                backgroundColor: "rgba(0, 191, 255, 0.2)",
-                borderColor: "deepskyblue",
+                backgroundColor: "rgba(146, 168, 176, 0.5)",
+                borderColor: "#92A8B0",
                 fill:true
             }]
         },
@@ -284,19 +284,19 @@ function updateWeatherChart(result){
             scales: {
             x: {
                 ticks: {
-                    color: "white"
+                    color: "black"
                 }
             },
             y: {
                 ticks: {
-                    color: "white"
+                    color: "black"
                 }
             }
         },
         plugins: {
             legend: {
                 labels: {
-                    color: "white"
+                    color: "black"
                 }
             }
         }
