@@ -1,5 +1,6 @@
 const locationContent = document.querySelector(".location-input");
 const btn = document.querySelector(".search-button");
+const unitButton = document.querySelector(".toggle-unit");
 
 //Temperature detail
 const scrnI = document.querySelector(".weather-heading");
@@ -8,6 +9,7 @@ const scrnII = document.querySelector(".city-name ");
 const stateAndCountry = document.querySelector(".state-country");
 const scrnIII = document.querySelector(".temperature");
 const icon = document.querySelector(".icon");
+const celsius = document.querySelector(".celsius");
 
 
 //Temperature graph
@@ -18,7 +20,11 @@ const ctx = weatherGraph.getContext("2d");
 //Heading
 const textVal = document.querySelector(".text");
 const quote = document.querySelector(".text2");
+
 let weatherChartInstance;
+let currentUnit = "C";
+let lastWeatherResult;
+let lastCoordinates;
 
 //Temperature highlights
 const glance = document.querySelector(".glance-tag");
@@ -61,6 +67,9 @@ window.onload = async() => {
             country: IPResult.country_name
         };
 
+        lastWeatherResult = wResult;
+        lastCoordinates = coordinates;
+
         displayWeather(wResult, coordinates);
     }
 }
@@ -71,6 +80,14 @@ btn.addEventListener("click", async (event) => {
 
     getWeatherResult()
 
+});
+
+unitButton.addEventListener("click", () => {
+    currentUnit = currentUnit === "C" ? "F" : "C";
+
+    if (lastWeatherResult) {
+        displayWeather(lastWeatherResult, lastCoordinates);
+    }
 });
 
 //function to check empty spaces and trim unwanted spaces!
@@ -148,6 +165,16 @@ async function getIP(){
     }
     catch(error){
         console.log("error:",error);
+    }
+}
+
+//Temperature unit conversion
+
+function convertTemperature(temperature, unit) {
+    if (unit === "F") {
+        return (temperature * 1.8) + 32;
+    } else {
+        return temperature;
     }
 }
 
@@ -262,6 +289,11 @@ function updateWeatherChart(result){
     }
 
     }
+
+    const displayedTemperature = filteredTemperature.map(temp =>
+        convertTemperature(temp, currentUnit)
+        );
+
         if (weatherChartInstance) {
         weatherChartInstance.destroy();
         }
@@ -271,8 +303,8 @@ function updateWeatherChart(result){
         data: {
             labels: labels,
             datasets: [{
-                label: "Temperature (°C)",
-                data: filteredTemperature,
+                label: `Temperature (°${currentUnit})`,
+                data: displayedTemperature,
                 backgroundColor: "rgba(146, 168, 176, 0.5)",
                 borderColor: "#92A8B0",
                 fill:true
@@ -315,8 +347,11 @@ async function getWeatherResult(){
            const result = await getWeather(coordinates.lat, coordinates.long);
 
 
-            if(result){
-                displayWeather(result, coordinates)
+            if (result) {
+                lastWeatherResult = result;
+                lastCoordinates = coordinates;
+
+                displayWeather(result, coordinates);
             }
         }
     }
@@ -330,6 +365,7 @@ function displayWeather(result, coordinates) {
     
 
     const resultValue = result.current.temperature_2m;
+    const convertedTemp = convertTemperature(resultValue, currentUnit);
     const humidityData = result.current.relative_humidity_2m;
     const windSpeed = result.current.wind_speed_10m;
     const apparentTemp = result.current.apparent_temperature;
@@ -348,9 +384,9 @@ function displayWeather(result, coordinates) {
         console.log(typeof timeValue);
     }
     
-    scrnIII.textContent = resultValue;
+    scrnIII.textContent = convertedTemp.toFixed(1);
+    celsius.textContent = `°${currentUnit}`;    stateAndCountry.textContent = `${coordinates.state}, ${coordinates.country}`;
     scrnII.textContent = coordinates.cityName;
-    stateAndCountry.textContent = `${coordinates.state}, ${coordinates.country}`;
     scrnI.textContent = "WEATHER OVERVIEW";
     icon.replaceChildren(
     weatherIcon(result.current.weather_code,result.current.is_day)
@@ -361,7 +397,10 @@ function displayWeather(result, coordinates) {
     highlight.textContent = "Today's Highlights";
 
     apparentLabel.textContent = "Feels Like";
-    apparentValue.textContent = `${apparentTemp}°C`;
+
+    const convertedApparentTemp = convertTemperature(apparentTemp, currentUnit);
+    apparentValue.textContent = `${convertedApparentTemp.toFixed(1)}°${currentUnit}`;    
+
     apparentDescription.textContent = "Apparent Temperature"
 
     humidityLabel.textContent = "Humidity";
